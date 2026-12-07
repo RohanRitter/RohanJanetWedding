@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#581525">
+  <meta name="description" content="A celebration of love. Join us as we begin our forever.">
+  <title>Our Wedding | A Celebration of Love</title>
+
+  <!-- Bootstrap is used for its responsive grid and utilities; the visual design is custom. -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Great+Vibes&family=Lora:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <canvas id="petal-canvas" aria-hidden="true"></canvas>
+
+  <!-- Opening invitation -->
+  <section id="invitation-intro" class="intro" aria-label="Open your wedding invitation">
+    <button class="skip-intro" id="skip-intro" type="button">Skip introduction <span aria-hidden="true">↗</span></button>
+    <div class="intro-copy">
+      <p class="eyebrow">Together with our families</p>
+      <h1 class="intro-names">Janet <span>&</span> Rohan</h1>
+      <p class="intro-date">1 May 2027 · Goedgeleven</p>
+      <p class="intro-instruction">A little something has been waiting for you</p>
+    </div>
+
+    <button class="envelope-button" id="open-invitation" type="button" aria-label="Open the wedding invitation">
+      <span class="envelope" id="envelope">
+        <span class="envelope-back"></span>
+        <span class="letter">
+          <span class="letter-inner">
+            <span class="letter-script">You are invited</span>
+            <span class="letter-rule"></span>
+            <span class="letter-small">TO CELEBRATE OUR WEDDING</span>
+            <span class="letter-couple">Janet &amp; Rohan</span>
+            <span class="letter-small">01 · 05 · 2027</span>
+          </span>
+        </span>
+        <span class="envelope-front"></span>
+        <span class="envelope-flap"></span>
+        <span class="wax-seal" aria-hidden="true"><span>J<span>&</span>R</span></span>
+      </span>
+    </button>
+    <p class="tap-hint">Tap the wax seal to open</p>
+  </section>
+
+  <main id="wedding-site" class="site-shell" aria-hidden="true">
+    <nav class="navbar navbar-expand-lg wedding-nav">
+      <div class="container">
+        <a class="navbar-brand" href="#home">J <span>&</span> R</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse justify-content-end" id="mainNav">
+          <ul class="navbar-nav align-items-lg-center">
+            <li class="nav-item"><a class="nav-link" href="#story">Our story</a></li>
+            <li class="nav-item"><a class="nav-link" href="#celebration">The celebration</a></li>
+            <li class="nav-item"><a class="nav-link" href="#rsvp">RSVP</a></li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <header id="home" class="hero-section">
+      <div class="hero-ornament" aria-hidden="true">❧</div>
+      <div class="container text-center hero-content">
+        <p class="eyebrow">With love and joy in our hearts</p>
+        <h1>Janet <span class="ampersand">&</span> Rohan</h1>
+        <p class="hero-script">are getting married</p>
+        <div class="gold-divider"><span>✦</span></div>
+        <p class="hero-date">SATURDAY · 1 MAY 2027</p>
+        <p class="hero-place">Goedgeleven</p>
+        <a class="btn btn-wine mt-4" href="#story">Our story <span aria-hidden="true">↓</span></a>
+      </div>
+      <div class="hero-bottom-flourish" aria-hidden="true">❧</div>
+    </header>
+
+    <section id="story" class="story-section section-padding">
+      <div class="container">
+        <div class="section-heading text-center">
+          <p class="eyebrow">A little about us</p>
+          <h2>Every love story has a beginning</h2>
+          <p class="section-intro">And ours is one we cannot wait to share with you.</p>
+        </div>
+        <div class="row g-4 g-lg-5 story-grid">
+          <article class="col-md-6">
+            <div class="story-card">
+              <div class="photo-placeholder photo-one"><span>Your favourite photo together</span></div>
+              <p class="story-number">CHAPTER I</p>
+              <h3>How we met</h3>
+              <p>Every beautiful journey starts somewhere. This is where ours began — a moment that would become the start of something extraordinary.</p>
+            </div>
+          </article>
+          <article class="col-md-6">
+            <div class="story-card story-offset">
+              <div class="photo-placeholder photo-two"><span>A memory from the journey</span></div>
+              <p class="story-number">CHAPTER II</p>
+              <h3>The journey</h3>
+              <p>Through little adventures, shared laughter and life's everyday moments, we built a story that feels like home.</p>
+            </div>
+          </article>
+          <article class="col-md-6">
+            <div class="story-card">
+              <div class="photo-placeholder photo-three"><span>The proposal</span></div>
+              <p class="story-number">CHAPTER III</p>
+              <h3>The question</h3>
+              <p>One question, one answer, and a promise to keep choosing each other — today, tomorrow and always.</p>
+            </div>
+          </article>
+          <article class="col-md-6">
+            <div class="story-card story-offset">
+              <div class="photo-placeholder photo-four"><span>A photograph of you both</span></div>
+              <p class="story-number">CHAPTER IV</p>
+              <h3>Our forever begins</h3>
+              <p>Now, surrounded by the people we love, we get to celebrate the next chapter. And we would love for you to be part of it.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="celebration" class="details-section section-padding">
+      <div class="container">
+        <div class="section-heading text-center">
+          <p class="eyebrow">Save the date</p>
+          <h2>A day to remember</h2>
+          <p class="section-intro">The beginning of our next chapter, celebrated with our favourite people.</p>
+        </div>
+        <div class="details-card">
+          <div class="details-flower" aria-hidden="true">✿</div>
+          <p class="eyebrow">The wedding of</p>
+          <h3>Janet <span>&</span> Rohan</h3>
+          <div class="gold-divider"><span>✦</span></div>
+          <div class="row g-4 text-center">
+            <div class="col-12 col-md-4">
+              <p class="detail-label">WHEN</p>
+              <p class="detail-value">Saturday<br>1 May 2027</p>
+            </div>
+            <div class="col-12 col-md-4">
+              <p class="detail-label">WHERE</p>
+              <p class="detail-value">Goedgeleven<br><small>Venue details to follow</small></p>
+            </div>
+            <div class="col-12 col-md-4">
+              <p class="detail-label">DRESS CODE</p>
+              <p class="detail-value">To be announced<br><small>We'll share the details soon</small></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="rsvp" class="rsvp-section section-padding">
+      <div class="container">
+        <div class="section-heading text-center">
+          <p class="eyebrow">Kindly respond</p>
+          <h2>Will you join us?</h2>
+          <p class="section-intro">It would mean the world to celebrate this day with you.</p>
+        </div>
+        <div class="rsvp-card">
+          <form id="rsvp-form">
+            <div class="row g-3">
+              <div class="col-md-6">
+                <label class="form-label" for="first-name">First name</label>
+                <input class="form-control" id="first-name" name="firstName" autocomplete="given-name" required>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label" for="surname">Surname</label>
+                <input class="form-control" id="surname" name="surname" autocomplete="family-name" required>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label" for="email">Email address</label>
+                <input class="form-control" id="email" name="email" type="email" autocomplete="email" required>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label" for="phone">Contact number</label>
+                <input class="form-control" id="phone" name="phone" type="tel" autocomplete="tel">
+              </div>
+              <div class="col-12">
+                <label class="form-label" for="attendance">Will you be joining us?</label>
+                <select class="form-select" id="attendance" name="attendance" required>
+                  <option value="" selected disabled>Please choose</option>
+                  <option value="yes">Happily accepts</option>
+                  <option value="no">Regretfully declines</option>
+                </select>
+              </div>
+              <div class="col-12">
+                <label class="form-label" for="dietary">Dietary requirements <span class="optional">(optional)</span></label>
+                <textarea class="form-control" id="dietary" name="dietary" rows="3" placeholder="Let us know about any dietary requirements..."></textarea>
+              </div>
+              <div class="col-12 text-center pt-2">
+                <button class="btn btn-wine" type="submit">Send our response <span aria-hidden="true">♡</span></button>
+                <p class="form-note mt-3">Please note: RSVP submissions will be connected to our private guest list before the website goes live.</p>
+                <div id="form-feedback" class="form-feedback" role="status" aria-live="polite"></div>
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <footer class="site-footer text-center">
+      <div class="footer-flourish" aria-hidden="true">❧</div>
+      <p class="footer-script">With love,</p>
+      <p class="footer-names">Janet &amp; Rohan</p>
+      <p class="footer-date">01 · 05 · 2027</p>
+      <p class="copyright">Made with love, for the people we love.</p>
+    </footer>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/petals.js"></script>
+  <script src="js/envelope.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
