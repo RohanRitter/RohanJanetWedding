@@ -69,20 +69,26 @@
     };
   }
 
-  function resize() {
-    const ratio = Math.min(window.devicePixelRatio || 1, 2);
 
-    width = window.innerWidth;
-    height = window.innerHeight;
+let canvasInitialized = false;
 
-    canvas.width = width * ratio;
-    canvas.height = height * ratio;
+function resize() {
+  const ratio = Math.min(window.devicePixelRatio || 1, 2);
 
-    canvas.style.width = width + "px";
-    canvas.style.height = height + "px";
+  width = window.innerWidth;
+  height = window.innerHeight;
 
-    ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+  canvas.width = width * ratio;
+  canvas.height = height * ratio;
 
+  canvas.style.width = width + "px";
+  canvas.style.height = height + "px";
+
+  ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+
+  // Only create the petals on the initial page load.
+  // Subsequent viewport changes must preserve their positions.
+  if (!canvasInitialized) {
     petals = Array.from(
       { length: count() },
       () => makePetal(
@@ -90,7 +96,23 @@
         Math.random() * height
       )
     );
+
+    canvasInitialized = true;
+    return;
   }
+
+  // Adjust the particle count only if the screen width changes.
+  const targetCount = count();
+
+  while (petals.length < targetCount) {
+    petals.push(makePetal());
+  }
+
+  if (petals.length > targetCount) {
+    petals.length = targetCount;
+  }
+}
+
 
   // Scatter petals away from a click or touch
   function scatterPetals(x, y) {
