@@ -174,3 +174,12 @@ a { color: inherit; }
   opacity: .85;
 }
 #rsvp-submit:disabled { opacity: .65; cursor: wait; }
+
+/* Prevent automatic mobile zoom when entering RSVP details */
+@media (max-width: 768px) {
+  #rsvp-form input:not([type="radio"]):not([type="checkbox"]):not([type="hidden"]),
+  #rsvp-form textarea,
+  #rsvp-form select {
+    font-size: 16px !important;
+  }
+}
