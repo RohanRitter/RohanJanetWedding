@@ -43,8 +43,10 @@ a { color: inherit; }
 .envelope-flap { position: absolute; z-index: 3; inset: 0; background: linear-gradient(145deg,#f1e3d3,#d4bba1); clip-path: polygon(0 0,100% 0,50% 58%); transform-origin: top; transition: transform .8s ease; backface-visibility: hidden; }
 .wax-seal { position: absolute; z-index: 4; top: 47%; left: 50%; display: grid; width: 62px; height: 62px; place-items: center; transform: translate(-50%,-50%); border: 2px solid #b66a68; border-radius: 50%; background: radial-gradient(circle at 35% 30%,#a9444d,#6e1528 72%); box-shadow: 0 3px 8px #58313a; color: #f1d5b2; font: 19px var(--serif); transition: opacity .4s, transform .4s; }
 .wax-seal span span { font-size: 12px; }
+.envelope.is-open .envelope-back { z-index: 0; }
+.envelope.is-open .envelope-front { z-index: 1; }
 .envelope.is-open .envelope-flap { transform: rotateX(180deg); z-index: 0; }
-.envelope.is-open .letter { transform: translateY(-125px); }
+.envelope.is-open .letter { z-index: 4; transform: translateY(-135px); }
 .envelope.is-open .wax-seal { opacity: 0; transform: translate(-50%,-50%) scale(.5); }
 .tap-hint { position: relative; z-index: 3; margin: 16px 0 0; color: #f1d9d9; font: 11px var(--body); letter-spacing: .12em; text-transform: uppercase; }
 .site-shell { opacity: 0; visibility: hidden; transition: opacity 1s ease; }
@@ -150,5 +152,25 @@ a { color: inherit; }
 .btn-outline-wine:hover { background: var(--wine); color: var(--ivory); }
 .rsvp-honeypot,.rsvp-response-frame { position: absolute !important; left: -10000px !important; width: 1px !important; height: 1px !important; overflow: hidden !important; }
 .form-feedback.is-error { color: #a02b3b; }
-.form-feedback.is-success { color: #356b49; }
+.form-feedback.is-success {
+  margin-top: 18px !important;
+  padding: 16px 18px;
+  border: 1px solid rgba(53,107,73,.28);
+  background: #f0f7f1;
+  color: #285b3b;
+  font-size: 13px;
+  line-height: 1.7;
+}
+#rsvp-form.is-submitted #rsvp-submit {
+  border-color: #356b49;
+  background: #356b49;
+  color: #fff;
+  opacity: 1;
+  cursor: default;
+}
+#rsvp-form.is-submitted .form-control:disabled {
+  background-color: #f8f4ef;
+  color: #65565a;
+  opacity: .85;
+}
 #rsvp-submit:disabled { opacity: .65; cursor: wait; }

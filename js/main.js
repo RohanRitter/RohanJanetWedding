@@ -12,6 +12,7 @@
 
   let familyMemberCount = 0;
   let waitingForResponse = false;
+  let submissionComplete = false;
 
   function setFeedback(message, type = "") {
     feedback.textContent = message;
@@ -79,7 +80,7 @@
 
   form.addEventListener("submit", event => {
     event.preventDefault();
-    if (waitingForResponse) return;
+    if (waitingForResponse || submissionComplete) return;
 
     if (SCRIPT_URL.includes("PASTE_YOUR_APPS_SCRIPT")) {
       setFeedback("The RSVP system is not connected yet. Please try again later.", "is-error");
@@ -121,19 +122,28 @@
     if (!event.data || event.data.type !== "wedding-rsvp-result") return;
 
     waitingForResponse = false;
-    submitButton.disabled = false;
-    submitButton.innerHTML = 'Send our response <span aria-hidden="true">♡</span>';
 
     if (event.data.success) {
+      submissionComplete = true;
+      submitButton.disabled = true;
+      submitButton.innerHTML = 'Response received <span aria-hidden="true">✓</span>';
+      form.classList.add("is-submitted");
+
+      // Keep the submitted details visible and lock the form so guests know
+      // their response was saved and cannot accidentally submit it twice.
+      form.querySelectorAll("input:not([type=hidden]), textarea, button").forEach(control => {
+        control.disabled = true;
+      });
+
       setFeedback(
         event.data.emailSent
-          ? "Thank you! Your RSVP has been received. Please check your inbox for an acknowledgement email."
-          : "Thank you! Your RSVP has been received. The acknowledgement email could not be sent, but your response was saved.",
+          ? "Your response has been successfully received and saved. An acknowledgement email has been sent to your email address. You may safely close this page."
+          : "Your response has been successfully received and saved. The acknowledgement email could not be sent, but you do not need to submit again. You may safely close this page.",
         "is-success"
       );
-      form.reset();
-      familyContainer.innerHTML = "";
     } else {
+      submitButton.disabled = false;
+      submitButton.innerHTML = 'Send our response <span aria-hidden="true">♡</span>';
       setFeedback(event.data.message || "Something went wrong. Please try again.", "is-error");
     }
   });
