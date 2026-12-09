@@ -13,6 +13,7 @@
   let familyMemberCount = 0;
   let waitingForResponse = false;
   let submissionComplete = false;
+  let activeResponseToken = null;
 
   function setFeedback(message, type = "") {
     feedback.textContent = message;
@@ -93,15 +94,22 @@
     const familyMembers = [...familyContainer.querySelectorAll(".family-member-card")]
       .map(card => collectGuest(card));
 
-    const payload = {
-      mainGuest: {
-        ...mainGuest,
-        email: document.getElementById("email").value.trim(),
-        phone: document.getElementById("phone").value.trim()
-      },
-      familyMembers,
-      website: document.getElementById("website").value
-    };
+      const responseToken = window.crypto?.randomUUID
+        ? window.crypto.randomUUID()
+        : `${Date.now()}-${Math.random().toString(36).slice(2)}`;
+
+      activeResponseToken = responseToken;
+
+      const payload = {
+        mainGuest: {
+          ...mainGuest,
+          email: document.getElementById("email").value.trim(),
+          phone: document.getElementById("phone").value.trim()
+        },
+        familyMembers,
+        website: document.getElementById("website").value,
+        responseToken: responseToken
+      };
 
     payloadInput.value = JSON.stringify(payload);
     form.action = SCRIPT_URL;
@@ -117,9 +125,24 @@
     HTMLFormElement.prototype.submit.call(form);
   });
 
+  
   window.addEventListener("message", event => {
-    if (event.source !== responseFrame.contentWindow) return;
     if (!event.data || event.data.type !== "wedding-rsvp-result") return;
+
+    // Only accept a response belonging to the current submission.
+    if (!activeResponseToken ||
+        event.data.responseToken !== activeResponseToken) return;
+
+    // Accept either the expected iframe or a trusted Google response origin.
+    const fromExpectedFrame = event.source === responseFrame.contentWindow;
+
+    const trustedGoogleOrigin =
+      /^https:\/\/(?:script\.google\.com|(?:[a-z0-9-]+\.)*googleusercontent\.com)$/i
+        .test(event.origin);
+
+    if (!fromExpectedFrame && !trustedGoogleOrigin) return;
+
+    if (!waitingForResponse) return;
 
     waitingForResponse = false;
 
@@ -129,11 +152,10 @@
       submitButton.innerHTML = 'Response received <span aria-hidden="true">✓</span>';
       form.classList.add("is-submitted");
 
-      // Keep the submitted details visible and lock the form so guests know
-      // their response was saved and cannot accidentally submit it twice.
-      form.querySelectorAll("input:not([type=hidden]), textarea, button").forEach(control => {
-        control.disabled = true;
-      });
+      form.querySelectorAll("input:not([type=hidden]), textarea, button")
+        .forEach(control => {
+          control.disabled = true;
+        });
 
       setFeedback(
         event.data.emailSent
@@ -141,10 +163,15 @@
           : "Your response has been successfully received and saved. The acknowledgement email could not be sent, but you do not need to submit again. You may safely close this page.",
         "is-success"
       );
+
     } else {
       submitButton.disabled = false;
       submitButton.innerHTML = 'Send our response <span aria-hidden="true">♡</span>';
-      setFeedback(event.data.message || "Something went wrong. Please try again.", "is-error");
+
+      setFeedback(
+        event.data.message || "Something went wrong. Please try again.",
+        "is-error"
+      );
     }
   });
 })();
