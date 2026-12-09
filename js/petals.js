@@ -32,7 +32,7 @@
 
   // Three times the previous particle count
   const count = () =>
-    Math.min(102, Math.max(36, Math.floor(window.innerWidth / 8)));
+    Math.min(51, Math.max(36, Math.floor(window.innerWidth / 8)));
 
   const interaction = {
     x: -1000,
