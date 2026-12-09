@@ -1,32 +1,37 @@
 # Janet & Rohan — Royal Vintage Wedding Website
 
-A mobile-first wedding invitation website starter.
+Mobile-first wedding invitation website with a dynamic family RSVP form.
 
-## Run locally
-Open `index.html` in a browser. For a better development experience, use the VS Code **Live Server** extension.
+## Website files
+- `index.html` — page structure and RSVP form
+- `css/style.css` — styling
+- `js/envelope.js` — envelope interaction
+- `js/petals.js` — falling petals
+- `js/main.js` — dynamic family RSVP and Apps Script connection
+- `Code.gs` — Google Apps Script backend to paste into the bound Apps Script project
 
-## Included
-- Bootstrap 5.3.3 CDN for responsive layout utilities
-- Custom burgundy, ivory, blush and antique-gold styling
-- Animated envelope and wax seal opening
-- Skip-intro control
-- Lightweight falling-petal canvas with pointer/touch scattering
-- Our story, celebration details and RSVP page sections
-- Reduced-motion support
+## Before testing
+1. Update the Google Sheet headers to the exact lists below.
+2. Paste `Code.gs` into the bound Apps Script project and save.
+3. Deploy the Apps Script as a Web App (execute as you; access for anyone) and copy its `/exec` URL.
+4. Paste that URL into `SCRIPT_URL` at the top of `js/main.js`.
+5. Test using fictional guest details before sharing the website.
 
-## Before publishing
-1. Replace placeholder story text and photo blocks with your own content and compressed photos.
-2. Confirm wedding date, venue wording, times, dress code and contact details.
-3. Connect the RSVP form to the Google Apps Script Web App and Google Sheet.
-4. Test on iPhone and Android, including the intro skip button and reduced-motion settings.
-5. Publish the static files through GitHub Pages.
+### Google Sheet headers
+`RSVP_Submissions` row 1:
+`SubmissionID | MainGuestFirstName | MainGuestSurname | ContactEmail | ContactNumber | SubmittedAt`
 
-## Important RSVP note
-The current RSVP form is a visual front-end preview. It does **not** send, store or email submissions. Do not collect real guest details until the private Google Sheets / Apps Script backend is connected and tested.
+`RSVP_Guests` row 1:
+`SubmissionID | FirstName | Surname | Attendance | DietaryRequirements`
 
-## Project structure
-- `index.html` — complete page structure
-- `css/style.css` — theme and responsive styling
-- `js/envelope.js` — opening interaction
-- `js/petals.js` — falling petals and pointer interaction
-- `js/main.js` — RSVP preview behaviour
+Keep the spreadsheet private. Never put the spreadsheet URL, ID, or guest data in the public GitHub repository.
+
+## RSVP behaviour
+- Main guest enters contact details and attendance response.
+- Additional family members can be added and removed dynamically.
+- Each person has an individual attendance response and optional dietary requirements.
+- Every submission gets a unique ID, shared by its guest rows.
+- An acknowledgement email confirms receipt only, not approval.
+- The website uses a normal HTML form POST to a hidden iframe to avoid relying on cross-origin `fetch()` from GitHub Pages to Apps Script.
+
+The wedding website is static; Apps Script handles spreadsheet writes and acknowledgement emails. GitHub Pages itself does not send emails.

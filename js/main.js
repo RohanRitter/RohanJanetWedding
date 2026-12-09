@@ -1,11 +1,140 @@
 (() => {
-  // Front-end demonstration only. No personal data is transmitted or stored yet.
+  // Paste the deployed Google Apps Script Web App URL here after deployment.
+  const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbweJHMfJUuHYNY6swjAd7yNf_2Wwg3dSYZYdu_ZsWmG3JeQAPtw7Mb3YA5s6nrCj-fV/exec";
+
   const form = document.getElementById("rsvp-form");
   const feedback = document.getElementById("form-feedback");
+  const familyContainer = document.getElementById("family-members");
+  const addFamilyButton = document.getElementById("add-family-member");
+  const submitButton = document.getElementById("rsvp-submit");
+  const responseFrame = document.getElementById("rsvp-response-frame");
+  const payloadInput = document.getElementById("rsvp-payload");
+
+  let familyMemberCount = 0;
+  let waitingForResponse = false;
+
+  function setFeedback(message, type = "") {
+    feedback.textContent = message;
+    feedback.className = `form-feedback mt-3 ${type}`.trim();
+  }
+
+  function createFamilyMember() {
+    familyMemberCount += 1;
+    const id = familyMemberCount;
+    const card = document.createElement("section");
+    card.className = "family-member-card";
+    card.dataset.memberId = String(id);
+    card.innerHTML = `
+      <div class="family-member-heading">
+        <span>Family member</span>
+        <button type="button" class="remove-family-member" aria-label="Remove this family member">Remove ×</button>
+      </div>
+      <div class="row g-3">
+        <div class="col-md-6">
+          <label class="form-label" for="family-first-${id}">First name</label>
+          <input class="form-control family-first" id="family-first-${id}" maxlength="100" required>
+        </div>
+        <div class="col-md-6">
+          <label class="form-label" for="family-surname-${id}">Surname</label>
+          <input class="form-control family-surname" id="family-surname-${id}" maxlength="100" required>
+        </div>
+        <div class="col-12">
+          <label class="form-label d-block">Will they be joining us?</label>
+          <div class="attendance-options">
+            <label class="attendance-option"><input type="radio" name="familyAttendance${id}" value="Attending" required><span>Happily accepts</span></label>
+            <label class="attendance-option"><input type="radio" name="familyAttendance${id}" value="Not attending" required><span>Regretfully declines</span></label>
+          </div>
+        </div>
+        <div class="col-12">
+          <label class="form-label" for="family-dietary-${id}">Dietary requirements <span class="optional">(optional)</span></label>
+          <textarea class="form-control family-dietary" id="family-dietary-${id}" rows="2" maxlength="300"></textarea>
+        </div>
+      </div>`;
+
+    card.querySelector(".remove-family-member").addEventListener("click", () => {
+      card.remove();
+    });
+    familyContainer.appendChild(card);
+    card.querySelector(".family-first").focus();
+  }
+
+  addFamilyButton.addEventListener("click", createFamilyMember);
+
+  function collectGuest(card, isMainGuest = false) {
+    const firstName = isMainGuest
+      ? document.getElementById("first-name").value.trim()
+      : card.querySelector(".family-first").value.trim();
+    const surname = isMainGuest
+      ? document.getElementById("surname").value.trim()
+      : card.querySelector(".family-surname").value.trim();
+    const attendance = isMainGuest
+      ? form.querySelector('input[name="mainAttendance"]:checked')?.value
+      : card.querySelector('input[type="radio"]:checked')?.value;
+    const dietary = isMainGuest
+      ? document.getElementById("main-dietary").value.trim()
+      : card.querySelector(".family-dietary").value.trim();
+
+    return { firstName, surname, attendance, dietary };
+  }
+
   form.addEventListener("submit", event => {
     event.preventDefault();
+    if (waitingForResponse) return;
+
+    if (SCRIPT_URL.includes("PASTE_YOUR_APPS_SCRIPT")) {
+      setFeedback("The RSVP system is not connected yet. Please try again later.", "is-error");
+      return;
+    }
+
     if (!form.reportValidity()) return;
-    feedback.textContent = "Thank you! The RSVP form is a design preview. We will connect it to the private guest list before launch.";
-    form.reset();
+
+    const mainGuest = collectGuest(null, true);
+    const familyMembers = [...familyContainer.querySelectorAll(".family-member-card")]
+      .map(card => collectGuest(card));
+
+    const payload = {
+      mainGuest: {
+        ...mainGuest,
+        email: document.getElementById("email").value.trim(),
+        phone: document.getElementById("phone").value.trim()
+      },
+      familyMembers,
+      website: document.getElementById("website").value
+    };
+
+    payloadInput.value = JSON.stringify(payload);
+    form.action = SCRIPT_URL;
+    form.method = "POST";
+    form.target = "rsvp-response-frame";
+    waitingForResponse = true;
+    submitButton.disabled = true;
+    submitButton.textContent = "Sending your response…";
+    setFeedback("Sending your RSVP securely. Please keep this page open…");
+
+    // Native form POST to a hidden iframe avoids browser CORS preflight issues
+    // with Google Apps Script web apps.
+    HTMLFormElement.prototype.submit.call(form);
+  });
+
+  window.addEventListener("message", event => {
+    if (event.source !== responseFrame.contentWindow) return;
+    if (!event.data || event.data.type !== "wedding-rsvp-result") return;
+
+    waitingForResponse = false;
+    submitButton.disabled = false;
+    submitButton.innerHTML = 'Send our response <span aria-hidden="true">♡</span>';
+
+    if (event.data.success) {
+      setFeedback(
+        event.data.emailSent
+          ? "Thank you! Your RSVP has been received. Please check your inbox for an acknowledgement email."
+          : "Thank you! Your RSVP has been received. The acknowledgement email could not be sent, but your response was saved.",
+        "is-success"
+      );
+      form.reset();
+      familyContainer.innerHTML = "";
+    } else {
+      setFeedback(event.data.message || "Something went wrong. Please try again.", "is-error");
+    }
   });
 })();

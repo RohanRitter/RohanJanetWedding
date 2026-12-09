@@ -135,3 +135,20 @@ a { color: inherit; }
 @media (prefers-reduced-motion: reduce) {
   *,*::before,*::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
 }
+
+/* Dynamic RSVP form */
+.rsvp-subheading { margin: 0; color: var(--wine); font: 22px var(--serif); }
+.rsvp-help { color: var(--muted); font-size: 12px; }
+.rsvp-divider { border-color: rgba(176,138,88,.35); opacity: 1; margin: 8px 0; }
+.attendance-options { display: flex; flex-wrap: wrap; gap: 12px; }
+.attendance-option { display: flex; align-items: center; gap: 9px; min-height: 46px; padding: 10px 14px; border: 1px solid #dfcfd0; color: var(--wine); font-size: 12px; cursor: pointer; }
+.attendance-option input { accent-color: var(--wine); width: 17px; height: 17px; }
+.family-member-card { position: relative; margin: 14px 0; padding: 18px; border: 1px solid rgba(176,138,88,.4); background: #fffaf6; }
+.family-member-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 14px; color: var(--wine); font: 19px var(--serif); }
+.remove-family-member { border: 0; background: transparent; color: #8a4c59; font-size: 12px; text-decoration: underline; }
+.btn-outline-wine { border: 1px solid var(--wine); border-radius: 0; color: var(--wine); font-size: 11px; letter-spacing: .04em; padding: 10px 14px; }
+.btn-outline-wine:hover { background: var(--wine); color: var(--ivory); }
+.rsvp-honeypot,.rsvp-response-frame { position: absolute !important; left: -10000px !important; width: 1px !important; height: 1px !important; overflow: hidden !important; }
+.form-feedback.is-error { color: #a02b3b; }
+.form-feedback.is-success { color: #356b49; }
+#rsvp-submit:disabled { opacity: .65; cursor: wait; }

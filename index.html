@@ -160,43 +160,62 @@
           <p class="section-intro">It would mean the world to celebrate this day with you.</p>
         </div>
         <div class="rsvp-card">
-          <form id="rsvp-form">
+          <form id="rsvp-form" novalidate>
             <div class="row g-3">
+              <div class="col-12">
+                <p class="rsvp-subheading">Your contact details</p>
+              </div>
               <div class="col-md-6">
                 <label class="form-label" for="first-name">First name</label>
-                <input class="form-control" id="first-name" name="firstName" autocomplete="given-name" required>
+                <input class="form-control" id="first-name" name="firstName" autocomplete="given-name" maxlength="100" required>
               </div>
               <div class="col-md-6">
                 <label class="form-label" for="surname">Surname</label>
-                <input class="form-control" id="surname" name="surname" autocomplete="family-name" required>
+                <input class="form-control" id="surname" name="surname" autocomplete="family-name" maxlength="100" required>
               </div>
               <div class="col-md-6">
                 <label class="form-label" for="email">Email address</label>
-                <input class="form-control" id="email" name="email" type="email" autocomplete="email" required>
+                <input class="form-control" id="email" name="email" type="email" autocomplete="email" maxlength="254" required>
               </div>
               <div class="col-md-6">
-                <label class="form-label" for="phone">Contact number</label>
-                <input class="form-control" id="phone" name="phone" type="tel" autocomplete="tel">
+                <label class="form-label" for="phone">Contact number <span class="optional">(optional)</span></label>
+                <input class="form-control" id="phone" name="phone" type="tel" autocomplete="tel" maxlength="40">
+              </div>
+              <div class="col-12"><hr class="rsvp-divider"></div>
+              <div class="col-12">
+                <p class="rsvp-subheading mb-1">Your response</p>
+                <p class="rsvp-help">Please let us know whether you will be joining us.</p>
+                <div class="attendance-options">
+                  <label class="attendance-option"><input type="radio" name="mainAttendance" value="Attending" required><span>Happily accepts</span></label>
+                  <label class="attendance-option"><input type="radio" name="mainAttendance" value="Not attending" required><span>Regretfully declines</span></label>
+                </div>
+              </div>
+              <div class="col-12"><hr class="rsvp-divider"></div>
+              <div class="col-12 d-flex flex-wrap align-items-end justify-content-between gap-2">
+                <div>
+                  <p class="rsvp-subheading mb-1">Family members</p>
+                  <p class="rsvp-help mb-0">Add anyone responding with you. Each person can answer separately.</p>
+                </div>
+                <button class="btn btn-outline-wine btn-sm" id="add-family-member" type="button">+ Add family member</button>
+              </div>
+              <div class="col-12" id="family-members"></div>
+              <div class="col-12">
+                <label class="form-label" for="main-dietary">Your dietary requirements <span class="optional">(optional)</span></label>
+                <textarea class="form-control" id="main-dietary" name="mainDietary" rows="2" maxlength="300" placeholder="Please let us know about any dietary requirements..."></textarea>
               </div>
               <div class="col-12">
-                <label class="form-label" for="attendance">Will you be joining us?</label>
-                <select class="form-select" id="attendance" name="attendance" required>
-                  <option value="" selected disabled>Please choose</option>
-                  <option value="yes">Happily accepts</option>
-                  <option value="no">Regretfully declines</option>
-                </select>
-              </div>
-              <div class="col-12">
-                <label class="form-label" for="dietary">Dietary requirements <span class="optional">(optional)</span></label>
-                <textarea class="form-control" id="dietary" name="dietary" rows="3" placeholder="Let us know about any dietary requirements..."></textarea>
-              </div>
-              <div class="col-12 text-center pt-2">
-                <button class="btn btn-wine" type="submit">Send our response <span aria-hidden="true">♡</span></button>
-                <p class="form-note mt-3">Please note: RSVP submissions will be connected to our private guest list before the website goes live.</p>
-                <div id="form-feedback" class="form-feedback" role="status" aria-live="polite"></div>
+                <p class="form-note">You can add or remove family members before submitting. This form records your response; it is not yet an official confirmation of attendance.</p>
+                <button class="btn btn-wine" id="rsvp-submit" type="submit">Send our response <span aria-hidden="true">♡</span></button>
+                <div id="form-feedback" class="form-feedback mt-3" role="status" aria-live="polite"></div>
               </div>
             </div>
+            <div class="rsvp-honeypot" aria-hidden="true">
+              <label for="website">Leave this field empty</label>
+              <input id="website" name="website" type="text" tabindex="-1" autocomplete="off">
+            </div>
+            <input type="hidden" id="rsvp-payload" name="payload">
           </form>
+          <iframe name="rsvp-response-frame" id="rsvp-response-frame" title="RSVP submission response" class="rsvp-response-frame"></iframe>
         </div>
       </div>
     </section>
