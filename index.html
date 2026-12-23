@@ -236,26 +236,67 @@
                 <input class="form-control" id="phone" name="phone" type="tel" autocomplete="tel" maxlength="40">
               </div>
               <div class="col-12"><hr class="rsvp-divider"></div>
-              <div class="col-12">
-                <p class="rsvp-subheading mb-1" data-i18n="yourResponse">Jou antwoord</p>
-                <p class="rsvp-help" data-i18n="attendanceHelp">Laat weet ons asseblief of jy saam met ons gaan feesvier.</p>
-                <div class="attendance-options">
-                  <label class="attendance-option"><input type="radio" name="mainAttendance" value="Attending" required><span data-i18n="accepts">Ja, met graagte</span></label>
-                  <label class="attendance-option"><input type="radio" name="mainAttendance" value="Not attending" required><span data-i18n="declines">Ongelukkig nie</span></label>
-                </div>
+<div class="col-12">
+  <p class="rsvp-subheading mb-1" data-i18n="yourResponse">Jou antwoord</p>
+  <p class="rsvp-help" data-i18n="attendanceHelp">
+    Laat weet ons asseblief of jy saam met ons gaan feesvier.
+  </p>
 
+  <div class="attendance-options">
+    <label class="attendance-option">
+      <input type="radio" name="mainAttendance" value="Attending" required>
+      <span data-i18n="accepts">Ja, met graagte</span>
+    </label>
 
-                <!-- Additional Family members -->
-              </div>
-              <div class="col-12"><hr class="rsvp-divider"></div>
-              <div class="col-12 d-flex flex-wrap align-items-end justify-content-between gap-2">
-                <div>
-                  <p class="rsvp-subheading mb-1" data-i18n="familyHeading">Familielede</p>
-                  <p class="rsvp-help mb-0" data-i18n="familyHelp">Voeg enige familielede by wat saam met jou antwoord. Elke persoon kan afsonderlik antwoord.</p>
-                </div>
-                <button class="btn btn-outline-wine btn-sm" id="add-family-member" type="button" data-i18n="addFamily">+ Voeg familielid by</button>
-              </div>
-              <div class="col-12" id="family-members"></div>
+    <label class="attendance-option">
+      <input type="radio" name="mainAttendance" value="Not attending" required>
+      <span data-i18n="declines">Ongelukkig nie</span>
+    </label>
+  </div>
+</div>
+
+<!-- Main guest dietary requirements -->
+<div class="col-12">
+  <label class="form-label" for="main-dietary">
+    <span data-i18n="dietary">Jou dieetvereistes</span>
+    <span class="optional" data-i18n="optional">(opsioneel)</span>
+  </label>
+
+  <textarea
+    class="form-control"
+    id="main-dietary"
+    name="mainDietary"
+    rows="2"
+    maxlength="300"
+    placeholder="Laat weet ons asseblief van enige dieetvereistes..."
+    data-i18n-placeholder="dietaryPlaceholder">
+  </textarea>
+</div>
+
+<div class="col-12">
+  <hr class="rsvp-divider">
+</div>
+
+<!-- Additional Family Members -->
+<div class="col-12 d-flex flex-wrap align-items-end justify-content-between gap-2">
+  <div>
+    <p class="rsvp-subheading mb-1" data-i18n="familyHeading">Familielede</p>
+    <p class="rsvp-help mb-0" data-i18n="familyHelp">
+      Voeg enige familielede by wat saam met jou antwoord.
+      Elke persoon kan afsonderlik antwoord.
+    </p>
+  </div>
+
+  <button
+    class="btn btn-outline-wine btn-sm"
+    id="add-family-member"
+    type="button"
+    data-i18n="addFamily">
+    + Voeg familielid by
+  </button>
+</div>
+
+<div class="col-12" id="family-members"></div>
               <div class="col-12">
                 <label class="form-label" for="main-dietary"><span data-i18n="dietary">Jou dieetvereistes</span> <span class="optional" data-i18n="optional">(opsioneel)</span></label>
                 <textarea class="form-control" id="main-dietary" name="mainDietary" rows="2" maxlength="300" placeholder="Laat weet ons asseblief van enige dieetvereistes..." data-i18n-placeholder="dietaryPlaceholder"></textarea>
