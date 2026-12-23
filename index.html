@@ -1,11 +1,11 @@
 <!doctype html>
-<html lang="en">
+<html lang="af">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#581525">
-  <meta name="description" content="A celebration of love. Join us as we begin our forever.">
-  <title>Our Wedding | A Celebration of Love</title>
+  <meta name="description" content="Vier saam met ons die begin van ons nuwe lewensreis.">
+  <title>Janet &amp; Rohan | Ons Troue</title>
 
   <!-- Bootstrap is used for its responsive grid and utilities; the visual design is custom. -->
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
@@ -18,23 +18,23 @@
   <canvas id="petal-canvas" aria-hidden="true"></canvas>
 
   <!-- Opening invitation -->
-  <section id="invitation-intro" class="intro" aria-label="Open your wedding invitation">
-    <button class="skip-intro" id="skip-intro" type="button">Skip introduction <span aria-hidden="true">↗</span></button>
+  <section id="invitation-intro" class="intro" aria-label="Maak julle trou-uitnodiging oop" data-i18n-aria="introLabel">
+    <button class="skip-intro" id="skip-intro" type="button"><span data-i18n="skipIntro">Slaan inleiding oor</span> <span aria-hidden="true">↗</span></button>
     <div class="intro-copy">
-      <p class="eyebrow">Together with our families</p>
+      <p class="eyebrow" data-i18n="togetherFamilies">Saam met ons families</p>
       <h1 class="intro-names">Janet <span>&</span> Rohan</h1>
-      <p class="intro-date">1 May 2027 · Goedgeleven</p>
-      <p class="intro-instruction">A little something has been waiting for you</p>
+      <p class="intro-date">1 Mei 2027 · Goedgeleven</p>
+      <p class="intro-instruction" data-i18n="introInstruction">Daar wag iets besonders op jou</p>
     </div>
 
-    <button class="envelope-button" id="open-invitation" type="button" aria-label="Open the wedding invitation">
+    <button class="envelope-button" id="open-invitation" type="button" aria-label="Maak die trou-uitnodiging oop" data-i18n-aria="openInvite">
       <span class="envelope" id="envelope">
         <span class="envelope-back"></span>
         <span class="letter">
           <span class="letter-inner">
-            <span class="letter-script">You are invited</span>
+            <span class="letter-script" data-i18n="youAreInvited">Jy is genooi</span>
             <span class="letter-rule"></span>
-            <span class="letter-small">TO CELEBRATE OUR WEDDING</span>
+            <span class="letter-small" data-i18n="celebrateWedding">OM ONS TROUE TE VIER</span>
             <span class="letter-couple">Janet &amp; Rohan</span>
             <span class="letter-small">01 · 05 · 2027</span>
           </span>
@@ -44,21 +44,25 @@
         <span class="wax-seal" aria-hidden="true"><span>J<span>&</span>R</span></span>
       </span>
     </button>
-    <p class="tap-hint">Tap the wax seal to open</p>
+    <p class="tap-hint" data-i18n="tapSeal">Tik op die wasseël om oop te maak</p>
   </section>
 
   <main id="wedding-site" class="site-shell" aria-hidden="true">
     <nav class="navbar navbar-expand-lg wedding-nav">
       <div class="container">
         <a class="navbar-brand" href="#home">J <span>&</span> R</a>
-        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
+        <div class="language-switch" role="group" aria-label="Kies taal" data-i18n-aria="languageSelector">
+          <button type="button" class="language-button is-active" data-language="af" aria-pressed="true">AFR</button>
+          <button type="button" class="language-button" data-language="en" aria-pressed="false">ENG</button>
+        </div>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Maak navigasie oop" data-i18n-aria="toggleNav">
           <span class="navbar-toggler-icon"></span>
         </button>
         <div class="collapse navbar-collapse justify-content-end" id="mainNav">
           <ul class="navbar-nav align-items-lg-center">
-            <li class="nav-item"><a class="nav-link" href="#story">Our story</a></li>
-            <li class="nav-item"><a class="nav-link" href="#celebration">The celebration</a></li>
-            <li class="nav-item"><a class="nav-link" href="#rsvp">RSVP</a></li>
+            <li class="nav-item"><a class="nav-link" href="#story" data-i18n="navStory">Ons verhaal</a></li>
+            <li class="nav-item"><a class="nav-link" href="#celebration" data-i18n="navDay">Die groot dag</a></li>
+            <li class="nav-item"><a class="nav-link" href="#rsvp" data-i18n="navRsvp">RSVP</a></li>
           </ul>
         </div>
       </div>
@@ -67,13 +71,13 @@
     <header id="home" class="hero-section">
       <div class="hero-ornament" aria-hidden="true">❧</div>
       <div class="container text-center hero-content">
-        <p class="eyebrow">With love and joy in our hearts</p>
+        <p class="eyebrow" data-i18n="heroEyebrow">Met liefde en vreugde in ons harte</p>
         <h1>Janet <span class="ampersand">&</span> Rohan</h1>
-        <p class="hero-script">are getting married</p>
+        <p class="hero-script" data-i18n="heroScript">gaan trou</p>
         <div class="gold-divider"><span>✦</span></div>
-        <p class="hero-date">SATURDAY · 1 MAY 2027</p>
+        <p class="hero-date" data-i18n="heroDate">SATERDAG · 1 MEI 2027</p>
         <p class="hero-place">Goedgeleven</p>
-        <a class="btn btn-wine mt-4" href="#story">Our story <span aria-hidden="true">↓</span></a>
+        <a class="btn btn-wine mt-4" href="#story"><span data-i18n="ourStoryButton">Ons verhaal</span> <span aria-hidden="true">↓</span></a>
       </div>
       <div class="hero-bottom-flourish" aria-hidden="true">❧</div>
     </header>
@@ -81,41 +85,41 @@
     <section id="story" class="story-section section-padding">
       <div class="container">
         <div class="section-heading text-center">
-          <p class="eyebrow">A little about us</p>
-          <h2>Every love story has a beginning</h2>
-          <p class="section-intro">And ours is one we cannot wait to share with you.</p>
+          <p class="eyebrow" data-i18n="storyEyebrow">'n Bietjie oor ons</p>
+          <h2 data-i18n="storyHeading">Elke liefdesverhaal het ’n begin</h2>
+          <p class="section-intro" data-i18n="storyIntro">En ons kan nie wag om ons s’n met julle te deel nie.</p>
         </div>
         <div class="row g-4 g-lg-5 story-grid">
           <article class="col-md-6">
             <div class="story-card">
-              <div class="photo-placeholder photo-one"><span>Your favourite photo together</span></div>
-              <p class="story-number">CHAPTER I</p>
-              <h3>How we met</h3>
-              <p>Every beautiful journey starts somewhere. This is where ours began — a moment that would become the start of something extraordinary.</p>
+              <div class="photo-placeholder photo-one"><span data-i18n="photoOne">Julle gunstelingfoto saam</span></div>
+              <p class="story-number" data-i18n="chapterOne">HOOFSTUK I</p>
+              <h3 data-i18n="chapterOneTitle">Hoe ons ontmoet het</h3>
+              <p data-i18n="chapterOneText">Elke mooi reis begin iewers. Dit is waar ons s’n begin het — ’n oomblik wat die begin van iets besonders sou wees.</p>
             </div>
           </article>
           <article class="col-md-6">
             <div class="story-card story-offset">
-              <div class="photo-placeholder photo-two"><span>A memory from the journey</span></div>
-              <p class="story-number">CHAPTER II</p>
-              <h3>The journey</h3>
-              <p>Through little adventures, shared laughter and life's everyday moments, we built a story that feels like home.</p>
+              <div class="photo-placeholder photo-two"><span data-i18n="photoTwo">’n Herinnering uit ons reis</span></div>
+              <p class="story-number" data-i18n="chapterTwo">HOOFSTUK II</p>
+              <h3 data-i18n="chapterTwoTitle">Die reis</h3>
+              <p data-i18n="chapterTwoText">Deur klein avonture, gedeelde lag en alledaagse oomblikke het ons ’n verhaal gebou wat soos tuiskom voel.</p>
             </div>
           </article>
           <article class="col-md-6">
             <div class="story-card">
-              <div class="photo-placeholder photo-three"><span>The proposal</span></div>
-              <p class="story-number">CHAPTER III</p>
-              <h3>The question</h3>
-              <p>One question, one answer, and a promise to keep choosing each other — today, tomorrow and always.</p>
+              <div class="photo-placeholder photo-three"><span data-i18n="photoThree">Die groot vraag</span></div>
+              <p class="story-number" data-i18n="chapterThree">HOOFSTUK III</p>
+              <h3 data-i18n="chapterThreeTitle">Die vraag</h3>
+              <p data-i18n="chapterThreeText">Een vraag, een antwoord en ’n belofte om mekaar telkens weer te kies — vandag, môre en altyd.</p>
             </div>
           </article>
           <article class="col-md-6">
             <div class="story-card story-offset">
-              <div class="photo-placeholder photo-four"><span>A photograph of you both</span></div>
-              <p class="story-number">CHAPTER IV</p>
-              <h3>Our forever begins</h3>
-              <p>Now, surrounded by the people we love, we get to celebrate the next chapter. And we would love for you to be part of it.</p>
+              <div class="photo-placeholder photo-four"><span data-i18n="photoFour">’n Foto van ons twee</span></div>
+              <p class="story-number" data-i18n="chapterFour">HOOFSTUK IV</p>
+              <h3 data-i18n="chapterFourTitle">Ons vir altyd begin</h3>
+              <p data-i18n="chapterFourText">Nou, omring deur die mense vir wie ons lief is, vier ons die volgende hoofstuk. Ons sal dit baie graag saam met julle wil deel.</p>
             </div>
           </article>
         </div>
@@ -125,107 +129,160 @@
     <section id="celebration" class="details-section section-padding">
       <div class="container">
         <div class="section-heading text-center">
-          <p class="eyebrow">Save the date</p>
-          <h2>A day to remember</h2>
-          <p class="section-intro">The beginning of our next chapter, celebrated with our favourite people.</p>
+          <p class="eyebrow" data-i18n="dayEyebrow">Die groot dag</p>
+          <h2 data-i18n="dayHeading">’n Dag om te onthou</h2>
+          <p class="section-intro" data-i18n="dayIntro">Ons sien daarna uit om hierdie spesiale dag saam met julle te vier.</p>
         </div>
-        <div class="details-card">
+        <div class="details-card mb-5">
           <div class="details-flower" aria-hidden="true">✿</div>
-          <p class="eyebrow">The wedding of</p>
-          <h3>Janet <span>&</span> Rohan</h3>
+          <p class="eyebrow" data-i18n="weddingOf">Die troue van</p>
+          <h3>Janet <span>&amp;</span> Rohan</h3>
           <div class="gold-divider"><span>✦</span></div>
-          <div class="row g-4 text-center">
-            <div class="col-12 col-md-4">
-              <p class="detail-label">WHEN</p>
-              <p class="detail-value">Saturday<br>1 May 2027</p>
-            </div>
-            <div class="col-12 col-md-4">
-              <p class="detail-label">WHERE</p>
-              <p class="detail-value">Goedgeleven<br><small>Venue details to follow</small></p>
-            </div>
-            <div class="col-12 col-md-4">
-              <p class="detail-label">DRESS CODE</p>
-              <p class="detail-value">To be announced<br><small>We'll share the details soon</small></p>
-            </div>
+          <p class="detail-label" data-i18n="when">WANNEER</p>
+          <p class="detail-value" data-i18n="dateValue">Saterdag<br>1 Mei 2027</p>
+        </div>
+
+        <div class="section-heading text-center venue-heading">
+          <p class="eyebrow" data-i18n="twoLocations">TWEE VERSKILLENDE LOKALE</p>
+          <h2 data-i18n="venueHeading">Let asseblief op die twee liggings</h2>
+          <p class="section-intro" data-i18n="venueIntro">Die seremonie en onthaal vind nie by dieselfde plek plaas nie. Maak asseblief seker jy navigeer na die regte ligging.</p>
+        </div>
+        <div class="row g-4 venue-grid">
+          <div class="col-md-6">
+            <article class="venue-card venue-ceremony h-100">
+              <span class="venue-number">01 · <span data-i18n="ceremonyLabel">SEREMONIE</span></span>
+              <h3 data-i18n="churchName">Moedergemeente Durbanville</h3>
+              <p class="venue-time" data-i18n="churchTime">Saterdag 1 Mei · Deure open 14:00 · Seremonie 15:00</p>
+              <p class="venue-address">Church Street &amp; Weyers Avenue<br>Durbanville, 7551</p>
+              <a class="map-link" href="https://www.google.com/maps/search/?api=1&amp;query=NG+Kerk+Durbanville+Moedergemeente+Church+Street+Weyers+Avenue" target="_blank" rel="noopener" data-i18n="churchMap">Maak oop in Google Maps ↗</a>
+            </article>
+          </div>
+          <div class="col-md-6">
+            <article class="venue-card venue-reception h-100">
+              <span class="venue-number">02 · <span data-i18n="receptionLabel">ONTHAAL</span></span>
+              <h3>Goedgeleven</h3>
+              <p class="venue-time" data-i18n="receptionTime">Verwelkomingsdrankies vanaf ongeveer 16:20</p>
+              <p class="venue-address">Lichtenburg Farm, Klipheuwel Road<br>Durbanville, 7550</p>
+              <a class="map-link" href="https://www.google.com/maps/search/?api=1&amp;query=Goedgeleven+Lichtenburg+Farm+Klipheuwel+Road+Durbanville" target="_blank" rel="noopener" data-i18n="receptionMap">Maak oop in Google Maps ↗</a>
+            </article>
           </div>
         </div>
+        <p class="venue-warning" data-i18n="venueWarning">Belangrik: Bly asseblief ná die seremonie by die kerk vir konfetti- en groepfoto’s. Ons vertrek eers daarna saam na Goedgeleven.</p>
+
+        <div class="section-heading text-center timeline-heading">
+          <p class="eyebrow" data-i18n="timelineEyebrow">DIE VERLOOP VAN DIE DAG</p>
+          <h2 data-i18n="timelineHeading">Ons dag saam</h2>
+          <p class="section-intro" data-i18n="timelineIntro">Hier is ’n oorsig van die dag se belangrikste oomblikke.</p>
+        </div>
+        <div class="timeline-list">
+          <article class="timeline-item"><time>14:00</time><div><h3 data-i18n="tDoors">Deure open</h3><p data-i18n="tDoorsText">Gaste arriveer by Moedergemeente Durbanville.</p><small data-i18n="atChurch">Moedergemeente Durbanville</small></div></article>
+          <article class="timeline-item"><time>15:00</time><div><h3 data-i18n="tCeremony">Huwelikseremonie</h3><p data-i18n="tCeremonyText">Die seremonie begin.</p><small data-i18n="atChurch">Moedergemeente Durbanville</small></div></article>
+          <article class="timeline-item"><time>15:30</time><div><h3 data-i18n="tSigning">Afsluiting en ondertekening</h3><p data-i18n="tSigningText">Die seremonie eindig en die register word onderteken.</p><small data-i18n="atChurch">Moedergemeente Durbanville</small></div></article>
+          <article class="timeline-item timeline-highlight"><time>15:40</time><div><h3 data-i18n="tPhotos">Konfetti en groepfoto’s</h3><p data-i18n="tPhotosText">Bly asseblief by die kerk! Ons neem eers konfetti- en groepfoto’s voordat ons na die onthaal vertrek.</p><small data-i18n="atChurch">Moedergemeente Durbanville</small></div></article>
+          <article class="timeline-item"><time>16:00</time><div><h3 data-i18n="tTravel">Vertrek na Goedgeleven</h3><p data-i18n="tTravelText">Ná die groepfoto’s vertrek gaste na die onthaal. Die rit neem ongeveer 15–20 minute.</p><small data-i18n="fromChurch">Vanaf Moedergemeente Durbanville</small></div></article>
+          <article class="timeline-item"><time>16:20</time><div><h3 data-i18n="tDrinks">Verwelkomingsdrankies en happies</h3><p data-i18n="tDrinksText">Kom ontspan en geniet iets te drinke en te ete.</p><small data-i18n="atVenue">Goedgeleven</small></div></article>
+          <article class="timeline-item"><time>17:45</time><div><h3 data-i18n="tSeated">Gaste neem sitplekke in</h3><p data-i18n="tSeatedText">Vind asseblief julle tafels en neem sitplekke in.</p><small data-i18n="atVenue">Goedgeleven</small></div></article>
+          <article class="timeline-item"><time>18:00</time><div><h3 data-i18n="tEntrance">Groot intog en toesprake</h3><p data-i18n="tEntranceText">Ons vier die pasgetroude paartjie saam.</p><small data-i18n="atVenue">Goedgeleven</small></div></article>
+          <article class="timeline-item"><time>19:00</time><div><h3 data-i18n="tDinner">Aandete word bedien</h3><small data-i18n="atVenue">Goedgeleven</small></div></article>
+          <article class="timeline-item"><time>20:15</time><div><h3 data-i18n="tCake">Koek sny en eerste dans</h3><small data-i18n="atVenue">Goedgeleven</small></div></article>
+          <article class="timeline-item"><time>20:30</time><div><h3 data-i18n="tDance">Dansvloer open</h3><p data-i18n="tDanceText">Kom dans en vier saam met ons!</p><small data-i18n="atVenue">Goedgeleven</small></div></article>
+          <article class="timeline-item"><time>23:45</time><div><h3 data-i18n="tLastSong">Laaste liedjie en laaste drankies</h3><small data-i18n="atVenue">Goedgeleven</small></div></article>
+          <article class="timeline-item"><time>00:00</time><div><h3 data-i18n="tEnd">Die einde van ’n onvergeetlike aand</h3><small data-i18n="atVenue">Goedgeleven</small></div></article>
+        </div>
+
+        <div class="section-heading text-center accommodation-heading">
+          <p class="eyebrow" data-i18n="stayEyebrow">VIR ONS GASTE VAN VER AF</p>
+          <h2 data-i18n="stayHeading">Verblyf naby Goedgeleven</h2>
+          <p class="section-intro" data-i18n="stayIntro">Hier is ’n paar verblyfopsies in en om Durbanville wat julle kan oorweeg.</p>
+        </div>
+        <div class="row g-4 accommodation-grid">
+          <div class="col-md-4"><article class="stay-card h-100"><span class="stay-tag" data-i18n="closestStay">Op dieselfde plaas</span><h3>Aló Accommodation</h3><p data-i18n="aloText">’n Gerieflike plaasverblyfopsie op Lichtenburg Farm, waar Goedgeleven ook geleë is.</p><a href="https://aloaccommodation.com/" target="_blank" rel="noopener" data-i18n="stayWebsite">Besoek webwerf ↗</a></article></div>
+          <div class="col-md-4"><article class="stay-card h-100"><h3>Four Palms Accommodation</h3><p data-i18n="fourPalmsText">’n Gastehuis in Durbanville Hills met kamers en ontbytgeriewe.</p><a href="https://www.fourpalms.co.za/" target="_blank" rel="noopener" data-i18n="stayWebsite">Besoek webwerf ↗</a></article></div>
+          <div class="col-md-4"><article class="stay-card h-100"><h3>Evertsdal Guest House</h3><p data-i18n="evertsdalText">’n Gastehuis in Eversdal met verskeie kameropsies.</p><a href="https://evertsdal.com/" target="_blank" rel="noopener" data-i18n="stayWebsite">Besoek webwerf ↗</a></article></div>
+        </div>
+        <p class="stay-note" data-i18n="stayNote">Verblyf is onderhewig aan beskikbaarheid. Bespreek asseblief direk by die verblyfverskaffer en reël vervoer na en van die trou-lokale.</p>
       </div>
     </section>
 
     <section id="rsvp" class="rsvp-section section-padding">
       <div class="container">
         <div class="section-heading text-center">
-          <p class="eyebrow">Kindly respond</p>
-          <h2>Will you join us?</h2>
-          <p class="section-intro">It would mean the world to celebrate this day with you.</p>
+          <p class="eyebrow" data-i18n="rsvpEyebrow">Laat weet ons asseblief</p>
+          <h2 data-i18n="rsvpHeading">Kom vier jy saam met ons?</h2>
+          <p class="section-intro" data-i18n="rsvpIntro">Dit sal vir ons baie beteken om hierdie dag saam met jou te vier.</p>
         </div>
         <div class="rsvp-card">
+
+          <!-- Attendance forum -->
           <form id="rsvp-form" novalidate>
             <div class="row g-3">
               <div class="col-12">
-                <p class="rsvp-subheading">Your contact details</p>
+                <p class="rsvp-subheading" data-i18n="contactHeading">Jou kontakbesonderhede</p>
               </div>
               <div class="col-md-6">
-                <label class="form-label" for="first-name">First name</label>
+                <label class="form-label" for="first-name" data-i18n="firstName">Naam</label>
                 <input class="form-control" id="first-name" name="firstName" autocomplete="given-name" maxlength="100" required>
               </div>
               <div class="col-md-6">
-                <label class="form-label" for="surname">Surname</label>
+                <label class="form-label" for="surname" data-i18n="surname">Van</label>
                 <input class="form-control" id="surname" name="surname" autocomplete="family-name" maxlength="100" required>
               </div>
               <div class="col-md-6">
-                <label class="form-label" for="email">Email address</label>
+                <label class="form-label" for="email" data-i18n="email">E-posadres</label>
                 <input class="form-control" id="email" name="email" type="email" autocomplete="email" maxlength="254" required>
               </div>
               <div class="col-md-6">
-                <label class="form-label" for="phone">Contact number <span class="optional">(optional)</span></label>
+                <label class="form-label" for="phone"><span data-i18n="phone">Kontaknommer</span> <span class="optional" data-i18n="optional">(opsioneel)</span></label>
                 <input class="form-control" id="phone" name="phone" type="tel" autocomplete="tel" maxlength="40">
               </div>
               <div class="col-12"><hr class="rsvp-divider"></div>
               <div class="col-12">
-                <p class="rsvp-subheading mb-1">Your response</p>
-                <p class="rsvp-help">Please let us know whether you will be joining us.</p>
+                <p class="rsvp-subheading mb-1" data-i18n="yourResponse">Jou antwoord</p>
+                <p class="rsvp-help" data-i18n="attendanceHelp">Laat weet ons asseblief of jy saam met ons gaan feesvier.</p>
                 <div class="attendance-options">
-                  <label class="attendance-option"><input type="radio" name="mainAttendance" value="Attending" required><span>Happily accepts</span></label>
-                  <label class="attendance-option"><input type="radio" name="mainAttendance" value="Not attending" required><span>Regretfully declines</span></label>
+                  <label class="attendance-option"><input type="radio" name="mainAttendance" value="Attending" required><span data-i18n="accepts">Ja, met graagte</span></label>
+                  <label class="attendance-option"><input type="radio" name="mainAttendance" value="Not attending" required><span data-i18n="declines">Ongelukkig nie</span></label>
                 </div>
+
+
+                <!-- Additional Family members -->
               </div>
               <div class="col-12"><hr class="rsvp-divider"></div>
               <div class="col-12 d-flex flex-wrap align-items-end justify-content-between gap-2">
                 <div>
-                  <p class="rsvp-subheading mb-1">Family members</p>
-                  <p class="rsvp-help mb-0">Add anyone responding with you. Each person can answer separately.</p>
+                  <p class="rsvp-subheading mb-1" data-i18n="familyHeading">Familielede</p>
+                  <p class="rsvp-help mb-0" data-i18n="familyHelp">Voeg enige familielede by wat saam met jou antwoord. Elke persoon kan afsonderlik antwoord.</p>
                 </div>
-                <button class="btn btn-outline-wine btn-sm" id="add-family-member" type="button">+ Add family member</button>
+                <button class="btn btn-outline-wine btn-sm" id="add-family-member" type="button" data-i18n="addFamily">+ Voeg familielid by</button>
               </div>
               <div class="col-12" id="family-members"></div>
               <div class="col-12">
-                <label class="form-label" for="main-dietary">Your dietary requirements <span class="optional">(optional)</span></label>
-                <textarea class="form-control" id="main-dietary" name="mainDietary" rows="2" maxlength="300" placeholder="Please let us know about any dietary requirements..."></textarea>
+                <label class="form-label" for="main-dietary"><span data-i18n="dietary">Jou dieetvereistes</span> <span class="optional" data-i18n="optional">(opsioneel)</span></label>
+                <textarea class="form-control" id="main-dietary" name="mainDietary" rows="2" maxlength="300" placeholder="Laat weet ons asseblief van enige dieetvereistes..." data-i18n-placeholder="dietaryPlaceholder"></textarea>
               </div>
               <div class="col-12">
-                <p class="form-note">You can add or remove family members before submitting. This form records your response; it is not yet an official confirmation of attendance.</p>
-                <button class="btn btn-wine" id="rsvp-submit" type="submit">Send our response <span aria-hidden="true">♡</span></button>
+                <p class="form-note" data-i18n="formNote">Jy kan familielede byvoeg of verwyder voordat jy indien. Hierdie vorm bevestig dat ons jou antwoord ontvang het; dit is nog nie ’n amptelike bevestiging van bywoning nie.</p>
+                <button class="btn btn-wine" id="rsvp-submit" type="submit"><span data-i18n="sendResponse">Stuur ons antwoord</span> <span aria-hidden="true">♡</span></button>
                 <div id="form-feedback" class="form-feedback mt-3" role="status" aria-live="polite"></div>
               </div>
             </div>
             <div class="rsvp-honeypot" aria-hidden="true">
-              <label for="website">Leave this field empty</label>
+              <label for="website">Los hierdie veld leeg</label>
               <input id="website" name="website" type="text" tabindex="-1" autocomplete="off">
             </div>
             <input type="hidden" id="rsvp-payload" name="payload">
           </form>
-          <iframe name="rsvp-response-frame" id="rsvp-response-frame" title="RSVP submission response" class="rsvp-response-frame"></iframe>
+          <iframe name="rsvp-response-frame" id="rsvp-response-frame" title="RSVP indieningsantwoord" class="rsvp-response-frame"></iframe>
         </div>
       </div>
     </section>
 
     <footer class="site-footer text-center">
       <div class="footer-flourish" aria-hidden="true">❧</div>
-      <p class="footer-script">With love,</p>
+      <p class="footer-script" data-i18n="withLove">Met liefde,</p>
       <p class="footer-names">Janet &amp; Rohan</p>
       <p class="footer-date">01 · 05 · 2027</p>
-      <p class="copyright">Made with love, for the people we love.</p>
+      <p class="copyright" data-i18n="copyright">Met liefde gemaak, vir die mense vir wie ons lief is.</p>
     </footer>
   </main>
 
